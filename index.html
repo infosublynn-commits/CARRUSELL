@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>LMX Carousel</title>
+<style>
+  :root{
+    --bg: #0b0b0b;
+    --card-bg: #141414;
+    --text: #fafafa;
+    --muted: #c9c9c9;
+    --accent: #23d5ab;
+    --gap: 16px;
+    --speed: 35s; /* ↓ más pequeño = más rápido */
+  }
+  *{ box-sizing:border-box }
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Arial,sans-serif }
+  .lmx-carousel-wrapper{
+    width:100%; overflow:hidden; padding:14px 0; background:var(--bg);
+    border-top:1px solid #1e1e1e; border-bottom:1px solid #1e1e1e;
+  }
+  .lmx-rail{
+    display:flex; align-items:stretch; gap:var(--gap);
+    width: max-content;
+    animation: lmxScroll var(--speed) linear infinite;
+    padding-left: var(--gap);
+  }
+  /* Duplicar contenido para loop infinito */
+  .lmx-rail > .lmx-carousel{ display:flex; gap:var(--gap) }
+
+  .lmx-tool{
+    display:flex; align-items:flex-start; gap:10px;
+    background:var(--card-bg);
+    border:1px solid #222;
+    border-radius:16px;
+    padding:14px 16px;
+    min-width: 260px; /* ancho “tarjeta” */
+    max-width: 320px;
+    box-shadow: 0 0 0 1px #000 inset, 0 4px 18px rgba(0,0,0,.35);
+  }
+  .lmx-tool h3{
+    margin:0 0 4px; font-size:16px; line-height:1.2;
+    letter-spacing:.2px
+  }
+  .lmx-tool p{
+    margin:0; font-size:13px; color:var(--muted); line-height:1.3
+  }
+  .lmx-tool::before{
+    content: attr(data-emoji);
+    font-size:20px; line-height:1; margin-top:2px
+  }
+
+  /* Pausa al hover (opcional) */
+  .lmx-carousel-wrapper:hover .lmx-rail{ animation-play-state: paused }
+
+  @keyframes lmxScroll{
+    0%   { transform: translateX(0) }
+    100% { transform: translateX(-50%) }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .lmx-rail{ animation:none }
+  }
+</style>
+</head>
+<body>
+  <div class="lmx-carousel-wrapper" aria-label="Herramientas DTF de LIMITEDMX">
+    <div class="lmx-rail">
+      <!-- PASE 1 -->
+      <div class="lmx-carousel">
+        <div class="lmx-tool" data-emoji="🧩"><div><h3>Arma tu Metro</h3><p>Crea tu pliego DTF 58x100 cm con tus propios diseños.</p></div></div>
+        <div class="lmx-tool" data-emoji="📚"><div><h3>Catálogo</h3><p>Visualiza y gestiona todos tus diseños DTF.</p></div></div>
+        <div class="lmx-tool" data-emoji="💰"><div><h3>Cotizador</h3><p>Calcula precios de venta y utilidad.</p></div></div>
+        <div class="lmx-tool" data-emoji="🧮"><div><h3>Calculadora DTF</h3><p>Determina el costo exacto por metro.</p></div></div>
+        <div class="lmx-tool" data-emoji="🧠"><div><h3>Analizador DTF</h3><p>Analiza tamaño, colores y calidad de tus archivos.</p></div></div>
+        <div class="lmx-tool" data-emoji="🎨"><div><h3>Recolorizador</h3><p>Cambia tonos o colores de tus diseños al instante.</p></div></div>
+        <div class="lmx-tool" data-emoji="🧤"><div><h3>Reducir Bordes</h3><p>Elimina rebordes molestos de tus PNG.</p></div></div>
+        <div class="lmx-tool" data-emoji="🧼"><div><h3>Remover Fondo</h3><p>Elimina el fondo automáticamente.</p></div></div>
+        <div class="lmx-tool" data-emoji="🩶"><div><h3>Semitransparencias</h3><p>Limpia tus archivos PNG.</p></div></div>
+        <div class="lmx-tool" data-emoji="⚫"><div><h3>Semitonos DTF</h3><p>Convierte tus imágenes a tramado real DTF.</p></div></div>
+        <div class="lmx-tool" data-emoji="📏"><div><h3>Tamaño de Imagen</h3><p>Verifica medidas reales antes de imprimir.</p></div></div>
+        <div class="lmx-tool" data-emoji="📐"><div><h3>Verificador de Metros</h3><p>Analiza el espacio ocupado por tus diseños.</p></div></div>
+        <div class="lmx-tool" data-emoji="🔄"><div><h3>Conversores</h3><p>Convierte formatos y tipos de archivo fácilmente.</p></div></div>
+        <div class="lmx-tool" data-emoji="⚡"><div><h3>Mejorador de Colores</h3><p>Optimiza los tonos y brillo de tus diseños.</p></div></div>
+        <div class="lmx-tool" data-emoji="🤖"><div><h3>Mejorador IA</h3><p>Aumenta la calidad y resolución automáticamente.</p></div></div>
+        <div class="lmx-tool" data-emoji="👕"><div><h3>Mockups</h3><p>Visualiza tus diseños en prendas reales.</p></div></div>
+        <div class="lmx-tool" data-emoji="💎"><div><h3>Pedrería</h3><p>Convierte tus diseños en patrones brillantes.</p></div></div>
+        <div class="lmx-tool" data-emoji="🖼️"><div><h3>Only You</h3><p>Crea plantillas tipo póster con tu estilo.</p></div></div>
+        <div class="lmx-tool" data-emoji="🎤"><div><h3>Álbum Artistas</h3><p>Diseña carátulas y artes personalizados.</p></div></div>
+        <div class="lmx-tool" data-emoji="📄"><div><h3>Flyer</h3><p>Plantillas promocionales listas para imprimir.</p></div></div>
+        <div class="lmx-tool" data-emoji="🧪"><div><h3>Mallas para Serigrafía</h3><p>Selecciona la densidad adecuada.</p></div></div>
+        <div class="lmx-tool" data-emoji="🎨"><div><h3>Mezclador de Colores</h3><p>Calcula combinaciones exactas de tinta.</p></div></div>
+        <div class="lmx-tool" data-emoji="🧯"><div><h3>Separación de Colores</h3><p>Prepara tus archivos para impresión profesional.</p></div></div>
+      </div>
+      <!-- PASE 2 (duplicado para loop) -->
+      <div class="lmx-carousel" aria-hidden="true">
+        <!-- Puedes copiar/pegar exactamente el mismo bloque de arriba -->
+        <!-- O dejarlo igual para que continúe el loop suave -->
+        <div class="lmx-tool" data-emoji="🧩"><div><h3>Arma tu Metro</h3><p>Crea tu pliego DTF 58x100 cm con tus propios diseños.</p></div></div>
+        <div class="lmx-tool" data-emoji="📚"><div><h3>Catálogo</h3><p>Visualiza y gestiona todos tus diseños DTF.</p></div></div>
+        <div class="lmx-tool" data-emoji="💰"><div><h3>Cotizador</h3><p>Calcula precios de venta y utilidad.</p></div></div>
+        <div class="lmx-tool" data-emoji="🧮"><div><h3>Calculadora DTF</h3><p>Determina el costo exacto por metro.</p></div></div>
+        <div class="lmx-tool" data-emoji="🧠"><div><h3>Analizador DTF</h3><p>Analiza tamaño, colores y calidad de tus archivos.</p></div></div>
+        <div class="lmx-tool" data-emoji="🎨"><div><h3>Recolorizador</h3><p>Cambia tonos o colores de tus diseños al instante.</p></div></div>
+        <div class="lmx-tool" data-emoji="🧤"><div><h3>Reducir Bordes</h3><p>Elimina rebordes molestos de tus PNG.</p></div></div>
+        <div class="lmx-tool" data-emoji="🧼"><div><h3>Remover Fondo</h3><p>Elimina el fondo automáticamente.</p></div></div>
+        <div class="lmx-tool" data-emoji="🩶"><div><h3>Semitransparencias</h3><p>Limpia tus archivos PNG.</p></div></div>
+        <div class="lmx-tool" data-emoji="⚫"><div><h3>Semitonos DTF</h3><p>Convierte tus imágenes a tramado real DTF.</p></div></div>
+        <div class="lmx-tool" data-emoji="📏"><div><h3>Tamaño de Imagen</h3><p>Verifica medidas reales antes de imprimir.</p></div></div>
+        <div class="lmx-tool" data-emoji="📐"><div><h3>Verificador de Metros</h3><p>Analiza el espacio ocupado por tus diseños.</p></div></div>
+        <div class="lmx-tool" data-emoji="🔄"><div><h3>Conversores</h3><p>Convierte formatos y tipos de archivo fácilmente.</p></div></div>
+        <div class="lmx-tool" data-emoji="⚡"><div><h3>Mejorador de Colores</h3><p>Optimiza los tonos y brillo de tus diseños.</p></div></div>
+        <div class="lmx-tool" data-emoji="🤖"><div><h3>Mejorador IA</h3><p>Aumenta la calidad y resolución automáticamente.</p></div></div>
+        <div class="lmx-tool" data-emoji="👕"><div><h3>Mockups</h3><p>Visualiza tus diseños en prendas reales.</p></div></div>
+        <div class="lmx-tool" data-emoji="💎"><div><h3>Pedrería</h3><p>Convierte tus diseños en patrones brillantes.</p></div></div>
+        <div class="lmx-tool" data-emoji="🖼️"><div><h3>Only You</h3><p>Crea plantillas tipo póster con tu estilo.</p></div></div>
+        <div class="lmx-tool" data-emoji="🎤"><div><h3>Álbum Artistas</h3><p>Diseña carátulas y artes personalizados.</p></div></div>
+        <div class="lmx-tool" data-emoji="📄"><div><h3>Flyer</h3><p>Plantillas promocionales listas para imprimir.</p></div></div>
+        <div class="lmx-tool" data-emoji="🧪"><div><h3>Mallas para Serigrafía</h3><p>Selecciona la densidad adecuada.</p></div></div>
+        <div class="lmx-tool" data-emoji="🎨"><div><h3>Mezclador de Colores</h3><p>Calcula combinaciones exactas de tinta.</p></div></div>
+        <div class="lmx-tool" data-emoji="🧯"><div><h3>Separación de Colores</h3><p>Prepara tus archivos para impresión profesional.</p></div></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
